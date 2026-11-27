@@ -21,6 +21,23 @@
   },
   "beats": [
     {
+      "id": "siloam",
+      "title": "SILOAM",
+      "bpm": 150,
+      "key": "A#min",
+      "sampled": true,
+      "exclusivePrice": 50,
+      "cover": "assets/covers/siloam.jpg",
+      "audio": "assets/audio/siloam.mp3",
+      "stripePaymentLink": "https://buy.stripe.com/dRm28r5RUe5ZcZNdXnbwl3v",
+      "price": 50,
+      "mood": "dark",
+      "youtubeUrl": "",
+      "hidden": false,
+      "link50": "https://buy.stripe.com/dRm28r5RUe5ZcZNdXnbwl3v",
+      "link100": ""
+    },
+    {
       "id": "ezekiel",
       "title": "EZEKIEL",
       "bpm": 150,
