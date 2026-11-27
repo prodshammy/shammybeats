@@ -21,6 +21,23 @@
   },
   "beats": [
     {
+      "id": "samson",
+      "title": "SAMSON",
+      "bpm": 146,
+      "key": "F#min",
+      "sampled": false,
+      "exclusivePrice": 100,
+      "cover": "assets/covers/samson.jpg",
+      "audio": "assets/audio/samson.mp3",
+      "stripePaymentLink": "https://buy.stripe.com/5kQ28r5RU1jde3R6uVbwl3w",
+      "price": 100,
+      "mood": "dark",
+      "youtubeUrl": "",
+      "hidden": false,
+      "link100": "https://buy.stripe.com/5kQ28r5RU1jde3R6uVbwl3w",
+      "link50": ""
+    },
+    {
       "id": "siloam",
       "title": "SILOAM",
       "bpm": 150,
