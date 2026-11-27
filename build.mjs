@@ -142,7 +142,7 @@ function youtubeRow(beat, prefix) {
 
 function renderBeatCard(beat) {
   const href = `beats/${esc(beat.id)}/`;
-  return `    <article class="beat-card" id="${esc(beat.id)}">
+  return `    <article class="beat-card" id="${esc(beat.id)}" data-title="${esc(beat.title)}" data-bpm="${esc(beat.bpm)}" data-key="${esc(beat.key)}" data-sampled="${beat.sampled ? "true" : "false"}">
       <div class="cover-wrap">
         <a href="${href}"><img src="${esc(beat.cover)}" alt="${esc(beat.title)} cover art" loading="lazy" width="960" height="540"></a>
       </div>
@@ -273,9 +273,26 @@ function renderIndex(store, mixing, beats) {
   <main class="wrap">
     <p class="intro">Moody, VHS-soaked beats for artists who want something human. Preview in-page, grab a free lease, or lock exclusive rights.</p>
 
-    <section id="beats" class="beats-grid" aria-label="Beat catalog">
-      
+    <section id="beats" class="beats-section" aria-label="Beat catalog">
+      <div class="beat-search" data-beat-search>
+        <form class="beat-search-form" role="search" action="#" method="get">
+          <label class="visually-hidden" for="beat-search-q">Search beats by name, BPM, or key</label>
+          <div class="beat-search-field">
+            <input id="beat-search-q" name="q" type="search" class="beat-search-input" placeholder="Search by name, BPM, or key" autocomplete="off" spellcheck="false" enterkeyhint="search">
+            <button type="button" class="beat-search-clear" data-beat-search-clear hidden aria-label="Clear search">Clear</button>
+          </div>
+          <div class="beat-search-filters" role="group" aria-label="Filter by sample">
+            <button type="button" class="beat-search-chip is-active" data-sampled-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="beat-search-chip" data-sampled-filter="unsampled" aria-pressed="false">Unsampled</button>
+            <button type="button" class="beat-search-chip" data-sampled-filter="sampled" aria-pressed="false">Sampled</button>
+          </div>
+        </form>
+        <p class="beat-search-count" data-beat-search-count aria-live="polite"></p>
+      </div>
+      <div class="beats-grid">
 ${cards}
+      </div>
+      <p class="beat-search-empty" data-beat-search-empty hidden>No beats match</p>
     </section>
 
 ${renderMixingSection(mixing)}
