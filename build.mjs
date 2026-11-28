@@ -38,6 +38,7 @@ function copyDir(src, dest, opts = {}) {
   for (const ent of fs.readdirSync(src, { withFileTypes: true })) {
     const s = path.join(src, ent.name);
     const d = path.join(dest, ent.name);
+    if (/\.bak-/.test(ent.name)) continue; // never publish .bak-<date> backups
     if (ent.isDirectory()) {
       // Keep originals on disk; do not publish MP3s to Netlify (AUDIO_BASE hosts them).
       if (opts.skipAudio && ent.name === "audio" && path.basename(src) === "assets") {
@@ -140,11 +141,30 @@ function youtubeRow(beat, prefix) {
           </div>`;
 }
 
+// ---- Buyer accounts (hidden until assets/js/auth-config.js has real keys; see auth.js) ----
+function authBar(prefix) {
+  return `<div class="auth-bar" data-auth-feature hidden>
+      <button type="button" class="btn" data-auth-open="signin" data-auth-signed-out>Sign in / Sign up</button>
+      <a class="btn" href="${prefix}account/" data-account-link data-auth-signed-in hidden>&hearts; My account</a>
+    </div>
+    `;
+}
+
+function heartBtn(beat) {
+  return `<button type="button" class="fav-btn" data-auth-feature hidden data-fav-id="${esc(beat.id)}" aria-pressed="false" aria-label="Save ${esc(beat.title)} to your account" title="Save this beat"></button>`;
+}
+
+function authScripts(prefix) {
+  return `<script src="${prefix}assets/js/auth-config.js"></script>
+  <script src="${prefix}assets/js/auth.js"></script>`;
+}
+
 function renderBeatCard(beat) {
   const href = `beats/${esc(beat.id)}/`;
   return `    <article class="beat-card" id="${esc(beat.id)}" data-title="${esc(beat.title)}" data-bpm="${esc(beat.bpm)}" data-key="${esc(beat.key)}" data-sampled="${beat.sampled ? "true" : "false"}">
       <div class="cover-wrap">
         <a href="${href}"><img src="${esc(beat.cover)}" alt="${esc(beat.title)} cover art" loading="lazy" width="960" height="540"></a>
+        ${heartBtn(beat)}
       </div>
       <div class="card-body">
         <h2 class="beat-title rgb-fringe"><a href="${href}" style="color:inherit;text-decoration:none">${esc(beat.title)}</a></h2>
@@ -261,7 +281,7 @@ function renderIndex(store, mixing, beats) {
 </head>
 <body>
   <header class="site-header wrap">
-    <h1 class="brand rgb-fringe">${esc(store.brand || "PROD. SHAMMY")}</h1>
+    ${authBar("")}<h1 class="brand rgb-fringe">${esc(store.brand || "PROD. SHAMMY")}</h1>
     <p class="tagline">Instrumentals · Free lease · Exclusive available</p>
     <nav class="nav-links" aria-label="Sections">
       <a href="#beats">Beats</a>
@@ -308,6 +328,7 @@ ${renderLicenses(store)}
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/mixing.js"></script>
+  ${authScripts("")}
 </body>
 </html>
 `;
@@ -352,7 +373,7 @@ function renderBeatPage(store, beat) {
 </head>
 <body>
   <header class="site-header wrap">
-    <p style="margin-bottom:0.75rem"><a class="back-link" href="../../">&larr; All beats</a></p>
+    ${authBar("../../")}<p style="margin-bottom:0.75rem"><a class="back-link" href="../../">&larr; All beats</a></p>
     <p class="brand rgb-fringe" style="font-size:clamp(1.4rem,4vw,2rem)"><a href="../../" style="color:inherit;text-decoration:none">${esc(store.brand || "PROD. SHAMMY")}</a></p>
   </header>
 
@@ -360,6 +381,7 @@ function renderBeatPage(store, beat) {
     <article class="beat-detail" id="${esc(beat.id)}">
       <div class="cover-wrap">
         <img src="../../${esc(beat.cover)}" alt="${esc(beat.title)} cover art" width="960" height="540">
+        ${heartBtn(beat)}
       </div>
       <h1 class="beat-title rgb-fringe">${esc(beat.title)}</h1>
       <div class="beat-meta">
@@ -402,6 +424,7 @@ function renderBeatPage(store, beat) {
   </footer>
 
   <script src="../../assets/js/main.js"></script>
+  ${authScripts("../../")}
 </body>
 </html>
 `;
@@ -436,7 +459,7 @@ function renderMixingPage(store, mixing) {
 </head>
 <body>
   <header class="site-header wrap">
-    <p style="margin-bottom:0.75rem"><a class="back-link" href="../">&larr; Beat store</a></p>
+    ${authBar("../")}<p style="margin-bottom:0.75rem"><a class="back-link" href="../">&larr; Beat store</a></p>
     <h1 class="brand rgb-fringe" style="font-size:clamp(1.8rem,6vw,3.2rem)">MIXING &amp; MASTERING</h1>
     <p class="tagline">Prod. Shammy · Human ears · Dark polish</p>
     <nav class="nav-links" aria-label="Sections">
@@ -482,6 +505,7 @@ ${renderPricingCards(mixing.pricing || [])}
 
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/mixing.js"></script>
+  ${authScripts("../")}
 </body>
 </html>
 `;
@@ -531,6 +555,66 @@ function publicBeatsJson(store) {
   return JSON.stringify(out, null, 2) + "\n";
 }
 
+function renderAccountPage(store) {
+  const credit = store.artistCredit || { label: "Art: @Nobleheart", url: "https://x.com/Nobleheart" };
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account — ${esc(store.brand || "PROD. SHAMMY")}</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0506">
+  <link rel="canonical" href="./">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header wrap">
+    <p style="margin-bottom:0.75rem"><a class="back-link" href="../">&larr; Beat store</a></p>
+    <h1 class="brand rgb-fringe" style="font-size:clamp(1.8rem,6vw,3.2rem)">MY ACCOUNT</h1>
+  </header>
+
+  <main class="wrap">
+    <div class="account-panel" data-account-page>
+      <p class="account-off" data-account-off>Accounts aren't switched on yet. You can still browse, preview, get free leases, and buy exclusives without one. <a href="../">Back to the store</a>.</p>
+
+      <div data-account-main hidden>
+        <div data-auth-signed-out>
+          <p class="account-off">Sign in to see your saved beats. You never need an account to browse or buy.</p>
+          <p style="margin-top:1rem"><button type="button" class="btn btn-buy" style="flex:none" data-account-signin>Sign in / Sign up</button></p>
+        </div>
+        <div data-auth-signed-in hidden>
+          <div class="account-who">
+            <div>
+              <span class="account-who-label">Signed in as</span>
+              <span class="account-email" data-account-email></span>
+            </div>
+            <button type="button" class="btn btn-page" data-signout>Sign out</button>
+          </div>
+          <h2 class="account-h rgb-fringe">Saved beats</h2>
+          <div class="saved-list" data-saved-list></div>
+          <p class="saved-empty" data-saved-empty hidden>No saved beats yet. Tap the heart on any beat to keep it here.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p><a href="${esc(credit.url)}" rel="noopener noreferrer" target="_blank">${esc(credit.label)}</a></p>
+    <p class="human">${esc(store.tagline || "Beats + art: human made")}</p>
+  </footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/main.js"></script>
+  ${authScripts("../")}
+</body>
+</html>
+`;
+}
+
 function main() {
   const store = readJson("beats.json");
   const mixing = readJson("mixing.json");
@@ -558,6 +642,9 @@ function main() {
     ensureDir(dir);
     fs.writeFileSync(path.join(dir, "index.html"), renderBeatPage(store, beat));
   }
+
+  ensureDir(path.join(DIST, "account"));
+  fs.writeFileSync(path.join(DIST, "account/index.html"), renderAccountPage(store));
 
   ensureDir(path.join(DIST, "mixing"));
   fs.writeFileSync(path.join(DIST, "mixing/index.html"), renderMixingPage(store, mixing));
