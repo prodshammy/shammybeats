@@ -1,37 +1,26 @@
-# Decap CMS — GitHub backend via Netlify OAuth
-# Browser setup required:
-# 1) Create/push repo prodshammy/shammybeats (branch main)
-# 2) Netlify site shammybeats.netlify.app linked to that repo
-# 3) Netlify → Site configuration → Access control → OAuth / Decap:
-#    enable GitHub as login provider for the CMS (Netlify OAuth proxy)
-# base_url defaults to https://api.netlify.com ; site_domain below matches the Netlify site.
+# Sveltia CMS (reads this same config, drop-in replacement for Decap CMS)
+# Backend: GitHub, signed in with a personal access token (no OAuth server needed).
+# Open /shammybeats/admin/ and click "Sign In with Token". Steps are in HOW-TO-ADD-A-BEAT.md.
+# Saving commits straight to main, and the GitHub Actions deploy rebuilds the site.
 
 backend:
   name: github
   repo: prodshammy/shammybeats
   branch: main
-  base_url: https://api.netlify.com
-  auth_endpoint: auth
-  site_domain: shammybeats.netlify.app
-
-# Alternate (optional): Netlify Identity + Git Gateway instead of GitHub OAuth —
-# backend:
-#   name: git-gateway
-#   branch: main
 
 local_backend: false
 
 media_folder: assets/uploads
 public_folder: assets/uploads
 
-site_url: https://shammybeats.netlify.app
-display_url: https://shammybeats.netlify.app
+site_url: https://prodshammy.github.io/shammybeats/
+display_url: https://prodshammy.github.io/shammybeats/
 
 collections:
   - name: beats_file
     label: Beats
     label_singular: Beat
-    description: "Catalog of beats. After saving, Netlify rebuilds the site. New exclusives need a Stripe Payment Link pasted below (create one in Stripe Dashboard → Payment Links)."
+    description: "Catalog of beats. After saving, GitHub Actions rebuilds the site (about 1 to 2 minutes). New exclusives need a Stripe Payment Link pasted below (create one in Stripe Dashboard → Payment Links)."
     files:
       - name: beats
         label: Beat catalog (beats.json)

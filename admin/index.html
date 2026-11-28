@@ -5,20 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PROD. SHAMMY — Site Editor</title>
   <meta name="robots" content="noindex">
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <link rel="cms-config-url" type="text/yaml" href="config.yml">
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-  <script>
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", (user) => {
-        if (!user) {
-          window.netlifyIdentity.on("login", () => {
-            document.location.href = "/admin/";
-          });
-        }
-      });
-    }
-  </script>
+  <!-- Sveltia CMS: reads ./config.yml (same format as Decap). Sign in with a GitHub personal access token. -->
+  <script src="https://unpkg.com/@sveltia/cms@5.0.3/dist/sveltia-cms.js"></script>
 </body>
 </html>
