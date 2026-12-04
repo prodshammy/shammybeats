@@ -111,7 +111,7 @@
     "passover": "Removed 2026-11-03 per Gray; keep assets; deactivate Stripe; never re-add in batches.",
     "rachel": "Removed 2026-11-03 per Gray; keep assets; deactivate Stripe; never re-add in batches.",
     "john": "Removed 2026-11-03 per Gray; keep assets; deactivate Stripe; never re-add in batches.",
-    "elshaddai": "Removed 2026-11-16 per Shammy (\"take down elshaddai\"); keep assets/audio and cover; Stripe payment links left active; never re-add in batches."
+    "elshaddai": "Removed 2026-11-16 per Shammy (\"take down elshaddai\"); never re-add in batches. Stripe links deactivated and audio/cover deleted from site 2026-12-04 per Shammy."
   },
   "min_duration_seconds": 60,
   "under_60s_removed": [
