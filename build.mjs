@@ -182,7 +182,7 @@ function renderBeatCard(beat) {
             <button type="button" class="btn btn-copy" data-copy-link="${href}" title="Copy shareable link">Copy link</button>
             <a class="btn btn-page" href="${href}" title="Open beat page">Page</a>
           </div>${youtubeRow(beat)}
-          <p class="lease-note">Free non-exclusive lease, unlimited use, credit Prod. Shammy</p>${sampleNote(beat)}
+          <p class="lease-note">Free non-exclusive lease, unlimited use, credit Prod. Shammy, royalties split 50/50</p>${sampleNote(beat)}
         </div>
       </div>
     </article>`;
@@ -399,7 +399,7 @@ function renderBeatPage(store, beat) {
           <button type="button" class="btn btn-copy" data-copy-link="./" title="Copy shareable link">Copy link</button>
           <a class="btn btn-page" href="../../#${esc(beat.id)}">View on store</a>
         </div>${youtubeRow(beat)}
-        <p class="lease-note">Free non-exclusive lease, unlimited use, credit Prod. Shammy</p>${sampleNote(beat)}
+        <p class="lease-note">Free non-exclusive lease, unlimited use, credit Prod. Shammy, royalties split 50/50</p>${sampleNote(beat)}
       </div>
     </article>
 
