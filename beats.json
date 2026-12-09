@@ -10,13 +10,13 @@
     "freeLease": {
       "name": "Free Lease (Non-Exclusive)",
       "price": 0,
-      "summary": "Free non-exclusive lease, unlimited use, credit Prod. Shammy. You may use the beat in released music, content, and performances. Credit required: Prod. Shammy. Rights are non-exclusive — the producer retains ownership and may license to others."
+      "summary": "Free non-exclusive lease, unlimited use, credit Prod. Shammy. You may use the beat in released music, content, and performances. Credit required: Prod. Shammy. Rights are non-exclusive — the producer retains ownership and may license to others. Writer's and publishing royalties are split 50/50 between Prod. Shammy and the artist."
     },
     "exclusive": {
       "name": "Exclusive Rights",
       "priceDefault": 100,
       "priceSampled": 50,
-      "summary": "Full exclusive rights transfer for the instrumental. After purchase, the beat is removed from free lease availability for new licensees. Sampled beats note: Contains a sample. Artist must clear the sample before commercial release."
+      "summary": "Full exclusive rights transfer for the instrumental. After purchase, the beat is removed from free lease availability for new licensees. Sampled beats note: Contains a sample. Artist must clear the sample before commercial release. Prod. Shammy keeps 20% of the writer's and publishing share by default and is listed as co-writer."
     }
   },
   "beats": [
