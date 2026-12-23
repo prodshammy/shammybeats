@@ -1,6 +1,6 @@
 # Turn on buyer accounts (free Supabase, about 5 minutes)
 
-Buyer accounts are already built into the site: a **Sign in / Sign up** button in the header, a heart on every beat (cards and beat pages), and an **/account/** page with the signed-in email, saved beats, and Sign out. They stay **hidden** until you fill in `assets/js/auth-config.js`. Browsing, free leases, and Stripe buy links never need an account.
+Buyer accounts are already built into the site: a **Sign in / Sign up** button in the header, a heart on every beat (cards and beat pages), and an **/account/** page with the signed-in email, saved beats, and Sign out. They stay **hidden** until you fill in `assets/js/auth-config.js`. Browsing, unlimited leases, and Stripe buy links never need an account.
 
 ## Steps (Shammy)
 

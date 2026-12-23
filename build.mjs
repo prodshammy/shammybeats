@@ -100,7 +100,7 @@ function audioHref(beat, prefix = "") {
 }
 
 function downloadName(beat) {
-  return `${beat.title} — Prod. Shammy (Free Lease).mp3`;
+  return `${beat.title} — Prod. Shammy (Unlimited Lease).mp3`;
 }
 
 function buyHref(beat) {
@@ -175,14 +175,14 @@ function renderBeatCard(beat) {
         <audio class="player" controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="none" src="${esc(audioHref(beat))}"></audio>
         <div class="actions">
           <div class="btn-row">
-            <a class="btn btn-lease" href="${esc(audioHref(beat))}" download="${esc(downloadName(beat))}">Free Lease</a>
+            <a class="btn btn-lease" href="${esc(audioHref(beat))}" download="${esc(downloadName(beat))}">Unlimited Lease</a>
             ${exclusiveBuyControl(beat)}
           </div>
           <div class="btn-row">
             <button type="button" class="btn btn-copy" data-copy-link="${href}" title="Copy shareable link">Copy link</button>
             <a class="btn btn-page" href="${href}" title="Open beat page">Page</a>
           </div>${youtubeRow(beat)}
-          <p class="lease-note">Free non-exclusive lease, unlimited use, credit Prod. Shammy, royalties split 50/50</p>${sampleNote(beat)}
+          <p class="lease-note">Unlimited non-exclusive lease, unlimited use, credit Prod. Shammy, royalties split 50/50</p>${sampleNote(beat)}
         </div>
       </div>
     </article>`;
@@ -242,7 +242,7 @@ function renderLicenses(store) {
       <h2 class="rgb-fringe">Licenses</h2>
       <div class="license-grid">
         <div class="license-card">
-          <h3>${esc(free?.name || "Free Lease (Non-Exclusive)")}</h3>
+          <h3>${esc(free?.name || "Unlimited Lease (Non-Exclusive)")}</h3>
           <p>${esc(free?.summary || "")}</p>
         </div>
         <div class="license-card">
@@ -265,11 +265,11 @@ function renderIndex(store, mixing, beats) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(store.brand || "PROD. SHAMMY")} — Beat Store</title>
-  <meta name="description" content="Dark, human-made instrumentals from Prod. Shammy (Gray). Free lease or buy exclusive rights.">
+  <meta name="description" content="Dark, human-made instrumentals from Prod. Shammy (Gray). Unlimited lease or buy exclusive rights.">
   <meta name="theme-color" content="#0a0506">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(store.brand || "PROD. SHAMMY")} — Beat Store">
-  <meta property="og:description" content="Dark, human-made instrumentals. Free lease or exclusive.">
+  <meta property="og:description" content="Dark, human-made instrumentals. Unlimited lease or exclusive.">
   <meta property="og:image" content="assets/covers/seraph.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(store.brand || "PROD. SHAMMY")} — Beat Store">
@@ -282,7 +282,7 @@ function renderIndex(store, mixing, beats) {
 <body>
   <header class="site-header wrap">
     ${authBar("")}<h1 class="brand rgb-fringe">${esc(store.brand || "PROD. SHAMMY")}</h1>
-    <p class="tagline">Instrumentals · Free lease · Exclusive available</p>
+    <p class="tagline">Instrumentals · Unlimited lease · Exclusive available</p>
     <nav class="nav-links" aria-label="Sections">
       <a href="#beats">Beats</a>
       <a href="#mixing">Mixing</a>
@@ -291,7 +291,7 @@ function renderIndex(store, mixing, beats) {
   </header>
 
   <main class="wrap">
-    <p class="intro">Moody, VHS-soaked beats for artists who want something human. Preview in-page, grab a free lease, or lock exclusive rights.</p>
+    <p class="intro">Moody, VHS-soaked beats for artists who want something human. Preview in-page, grab an unlimited lease, or lock exclusive rights.</p>
 
     <section id="beats" class="beats-section" aria-label="Beat catalog">
       <div class="beat-search" data-beat-search>
@@ -339,8 +339,8 @@ function renderBeatPage(store, beat) {
   const free = store.licenses?.freeLease;
   const ex = store.licenses?.exclusive;
   const desc = beat.exclusiveHold
-    ? `${beat.title} — ${beat.bpm} BPM ${beat.key} · Prod. Shammy. Free lease available. Exclusive on hold.`
-    : `${beat.title} — ${beat.bpm} BPM ${beat.key} · Prod. Shammy. Free lease or buy exclusive ($${beat.price}).`;
+    ? `${beat.title} — ${beat.bpm} BPM ${beat.key} · Prod. Shammy. Unlimited lease available. Exclusive on hold.`
+    : `${beat.title} — ${beat.bpm} BPM ${beat.key} · Prod. Shammy. Unlimited lease or buy exclusive ($${beat.price}).`;
   const priceTag = beat.exclusiveHold
     ? `<span class="price-tag exclusive-hold-tag">Exclusive on hold</span>`
     : `<span class="price-tag">Exclusive $${esc(beat.price)}</span>`;
@@ -392,14 +392,14 @@ function renderBeatPage(store, beat) {
       <audio class="player" controls controlsList="nodownload noplaybackrate" oncontextmenu="return false" preload="metadata" src="${esc(audioHref(beat, "../../"))}"></audio>
       <div class="actions">
         <div class="btn-row">
-          <a class="btn btn-lease" href="${esc(audioHref(beat, "../../"))}" download="${esc(downloadName(beat))}">Free Lease</a>
+          <a class="btn btn-lease" href="${esc(audioHref(beat, "../../"))}" download="${esc(downloadName(beat))}">Unlimited Lease</a>
           ${exclusiveBuyControl(beat)}
         </div>
         <div class="btn-row">
           <button type="button" class="btn btn-copy" data-copy-link="./" title="Copy shareable link">Copy link</button>
           <a class="btn btn-page" href="../../#${esc(beat.id)}">View on store</a>
         </div>${youtubeRow(beat)}
-        <p class="lease-note">Free non-exclusive lease, unlimited use, credit Prod. Shammy, royalties split 50/50</p>${sampleNote(beat)}
+        <p class="lease-note">Unlimited non-exclusive lease, unlimited use, credit Prod. Shammy, royalties split 50/50</p>${sampleNote(beat)}
       </div>
     </article>
 
@@ -407,7 +407,7 @@ function renderBeatPage(store, beat) {
       <h2 class="rgb-fringe">Licenses</h2>
       <div class="license-grid">
         <div class="license-card">
-          <h3>${esc(free?.name || "Free Lease (Non-Exclusive)")}</h3>
+          <h3>${esc(free?.name || "Unlimited Lease (Non-Exclusive)")}</h3>
           <p>${esc(free?.summary || "")}</p>
         </div>
         <div class="license-card">
@@ -544,6 +544,8 @@ function writeConfigJs(store, beats) {
 
 function publicBeatsJson(store) {
   const out = JSON.parse(JSON.stringify(store));
+  // Public data mirrors the public site: beats hidden in beats.json are left out here too.
+  out.beats = (out.beats || []).filter((b) => !b.hidden);
   for (const b of out.beats || []) {
     if (b.exclusiveHold) {
       // Keep exclusiveHold in the public copy, but do not publish Stripe URLs.
@@ -579,7 +581,7 @@ function renderAccountPage(store) {
 
   <main class="wrap">
     <div class="account-panel" data-account-page>
-      <p class="account-off" data-account-off>Accounts aren't switched on yet. You can still browse, preview, get free leases, and buy exclusives without one. <a href="../">Back to the store</a>.</p>
+      <p class="account-off" data-account-off>Accounts aren't switched on yet. You can still browse, preview, get unlimited leases, and buy exclusives without one. <a href="../">Back to the store</a>.</p>
 
       <div data-account-main hidden>
         <div data-auth-signed-out>
